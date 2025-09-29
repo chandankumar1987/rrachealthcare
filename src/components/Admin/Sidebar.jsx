@@ -24,7 +24,6 @@ import {
  MessageCircle
 
 } from 'lucide-react';
-import { ChatBubbleBottomCenterIcon } from '@heroicons/react/16/solid';
 
 const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
