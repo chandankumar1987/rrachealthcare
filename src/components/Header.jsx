@@ -236,6 +236,144 @@
 
 // export default Header;
 
+// import { useState, useEffect } from "react";
+// import rracLogo from '../assets/rrac-logo.png';
+// import { Link } from "react-router-dom";
+
+// // --- SVG Icons ---
+// const MenuIcon = (props) => (
+//   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...props}>
+//     <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+//   </svg>
+// );
+
+// const CloseIcon = (props) => (
+//   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} {...props}>
+//     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+//   </svg>
+// );
+
+// // --- Navigation Data ---
+// const navItems = [
+//   { id: 1, label: "Home", href: "/" },
+//   { id: 2, label: "About Us", href: "/about" },
+//   { id: 3, label: "Products", href: "/products" },
+//   { id: 4, label: "Services", href: "/services" },
+//   { id: 5, label: "Research & Innovation", href: "/research" },
+//   { id: 6, label: "Careers", href: "/careers" },
+//   { id: 7, label: "Contact", href: "/contact" },
+// ];
+
+// const Header = () => {
+//   const [isMenuOpen, setIsMenuOpen] = useState(false);
+//   const [isScrolled, setIsScrolled] = useState(false);
+
+//   // Effect to prevent body scrolling when the mobile menu is open
+//   useEffect(() => {
+//     document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
+//     return () => { document.body.style.overflow = 'auto'; };
+//   }, [isMenuOpen]);
+
+//   // Effect to add scroll detection for header styling
+//   useEffect(() => {
+//     const handleScroll = () => {
+//       setIsScrolled(window.scrollY > 10);
+//     };
+    
+//     window.addEventListener('scroll', handleScroll);
+//     return () => window.removeEventListener('scroll', handleScroll);
+//   }, []);
+
+//   return (
+//     <header className={`sticky top-0 z-50 transition-all duration-300 ${
+//       isScrolled 
+//         ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-slate-200/60' 
+//         : 'bg-white/80 backdrop-blur-md border-b border-slate-200/30'
+//     }`}>
+//       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+//         <div className="flex items-center justify-between h-20">
+//           {/* Logo and Company Name */}
+//           <Link to="/" aria-label="Homepage" className="flex items-center">
+//             <img
+//               src={rracLogo}
+//               alt="RRAC Healthcare Pvt. Ltd. Logo"
+//               className="h-16 md:h-20 w-auto transition-all duration-300"
+//               loading="eager"
+//             />
+//           </Link>
+
+//           {/* Desktop Navigation */}
+//           <nav className="hidden lg:flex items-center space-x-8">
+//             {navItems.map((item) => (
+//               <Link
+//                 key={item.id}
+//                 to={item.href}
+//                 className="font-medium text-slate-600 hover:text-orange-500 transition-colors duration-300 relative group"
+//               >
+//                 {item.label}
+//                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all duration-300 group-hover:w-full"></span>
+//               </Link>
+//             ))}
+//           </nav>
+
+//           {/* Desktop Action Buttons */}
+//           <div className="hidden lg:flex items-center space-x-4">
+            
+        
+//           </div>
+
+//           {/* Mobile Menu Button */}
+//           <div className="lg:hidden">
+//             <button
+//               onClick={() => setIsMenuOpen(!isMenuOpen)}
+//               aria-label="Toggle menu"
+//               aria-controls="mobile-menu"
+//               aria-expanded={isMenuOpen}
+//               className="p-2 rounded-md text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-orange-500 transition-colors"
+//             >
+//               {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+//             </button>
+//           </div>
+//         </div>
+//       </div>
+
+//       {/* Mobile Menu Panel */}
+//       <div
+//         id="mobile-menu"
+//         className={`lg:hidden fixed inset-0 bg-white z-40 transition-all duration-300 ease-in-out transform ${
+//           isMenuOpen 
+//             ? "opacity-100 translate-y-0" 
+//             : "opacity-0 -translate-y-4 pointer-events-none"
+//         }`}
+//         style={{ top: '80px' }}
+//       >
+//         <div className="px-4 pt-2 pb-4 h-full overflow-y-auto">
+//           <nav className="flex flex-col space-y-1">
+//             {navItems.map((item) => (
+//               <Link
+//                 key={item.id}
+//                 to={item.href}
+//                 className="block px-4 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-500 transition-colors"
+//                 onClick={() => setIsMenuOpen(false)}
+//               >
+//                 {item.label}
+//               </Link>
+//             ))}
+//           </nav>
+//           <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col space-y-3">
+           
+//             <button className="w-full text-center px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-medium shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all">
+//               Login
+//             </button>
+//           </div>
+//         </div>
+//       </div>
+//     </header>
+//   );
+// };
+
+// export default Header;
+
 import { useState, useEffect } from "react";
 import rracLogo from '../assets/rrac-logo.png';
 import { Link } from "react-router-dom";
@@ -319,9 +457,6 @@ const Header = () => {
           {/* Desktop Action Buttons */}
           <div className="hidden lg:flex items-center space-x-4">
             
-            {/* <button className="px-6 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-medium shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 transform hover:scale-105">
-              Login
-            </button> */}
           </div>
 
           {/* Mobile Menu Button */}
@@ -339,18 +474,22 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Menu Panel */}
+      {/* Mobile Menu Panel - FIXED: Full viewport height and proper z-index */}
       <div
         id="mobile-menu"
-        className={`lg:hidden fixed inset-0 bg-white z-40 transition-all duration-300 ease-in-out transform ${
+        className={`lg:hidden fixed inset-0 z-40 transition-all duration-300 ease-in-out ${
           isMenuOpen 
             ? "opacity-100 translate-y-0" 
             : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
-        style={{ top: '80px' }}
+        style={{ 
+          top: '80px', // Start below header
+          height: 'calc(100vh - 80px)', // Full height minus header
+          backgroundColor: 'white'
+        }}
       >
-        <div className="px-4 pt-2 pb-4 h-full overflow-y-auto">
-          <nav className="flex flex-col space-y-1">
+        <div className="h-full overflow-y-auto">
+          <nav className="flex flex-col space-y-1 p-4">
             {navItems.map((item) => (
               <Link
                 key={item.id}
@@ -362,12 +501,11 @@ const Header = () => {
               </Link>
             ))}
           </nav>
-          <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col space-y-3">
-           
+          {/* <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col space-y-3 p-4">
             <button className="w-full text-center px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-medium shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all">
               Login
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </header>
