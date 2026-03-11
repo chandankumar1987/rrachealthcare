@@ -167,7 +167,7 @@
 //                 </div>
 //                 <div>
 //                   <h3 className="font-semibold text-blue-900">Phone</h3>
-//                   <p className="text-gray-700">+91 7004830042</p>
+//                   <p className="text-gray-700">+91 9296830042</p>
 //                 </div>
 //               </div>
               
@@ -479,8 +479,8 @@ const Contact = () => {
     {
       icon: "📞",
       title: "Call Us Directly",
-      description: "+91 7004830042",
-      action: "tel:+917004830042",
+      description: "+91 9296830042",
+      action: "tel:+919296830042",
       color: "from-red-500 to-pink-500"
     },
     {
